@@ -1,0 +1,74 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Лабораторная работа 10 - Функции и события</title>
+    <script>
+        // Задание 1: Приветствие
+        function greet() {
+            var name = prompt("Как твоё имя?");
+            alert("Приветствую тебя, " + name + "!");
+        }
+
+        // Задание 2: Изменение шрифта
+        function changeFont() {
+            var paragraphs = document.getElementsByTagName("p");
+            for (var i = 0; i < paragraphs.length; i++) {
+                paragraphs[i].style.fontSize = "24px";
+                paragraphs[i].style.fontWeight = "bold";
+            }
+        }
+
+        // Задание 2: Изменение фона
+        function changeBackground() {
+            document.body.style.background = "lightblue";
+        }
+
+        // Задание 2: Изменение размера картинки
+        function changeImageSize() {
+            var img = document.getElementById("myImage");
+            img.style.width = "400px";
+            img.style.height = "auto";
+        }
+    </script>
+</head>
+<body>
+    <h1>Лабораторная работа 10</h1>
+
+    <!-- Задание 1 -->
+    <h2>Задание 1: Кнопка "Приветствие"</h2>
+    <input type="button" value="Приветствие" onclick="greet()">
+    <hr>
+
+    <!-- Задание 2 -->
+    <h2>Задание 2: Управление стилями</h2>
+    <p id="para1">обезьяны скачут по деревьям</p>
+    <p id="para2">крокодилы живут в воде</p>
+    <p id="para3">слоны боятся мышей</p>
+
+    <img id="myImage" src="https://avatars.mds.yandex.net/i?id=306b9e2710f1b314028bcd9f4720cd2061a52a75-5848264-images-thumbs&n=13" alt="Картинка">
+
+    <br><br>
+    <input type="button" value="ШРИФТ" onclick="changeFont()">
+    <input type="button" value="ФОН" onclick="changeBackground()">
+    <input type="button" value="РАЗМЕР" onclick="changeImageSize()">
+    <hr>
+
+    <!-- Задание 3 -->
+    <h2>Задание 3: Изменение слова при клике</h2>
+    <p>
+        Это обычный параграф текста, в котором есть
+        <span onclick="this.style.color='red'; this.style.fontSize='28px'; this.style.fontWeight='bold'">
+            волшебное слово
+        </span>,
+        которое изменится при нажатии.
+    </p>
+
+    <p>
+        Можно сделать несколько таких слов:
+        <span onclick="this.style.color='green'; this.style.fontSize='24px'">первое</span>,
+        <span onclick="this.style.color='blue'; this.style.fontSize='26px'">второе</span>,
+        <span onclick="this.style.color='purple'; this.style.fontSize='30px'">третье</span>.
+    </p>
+</body>
+</html>
